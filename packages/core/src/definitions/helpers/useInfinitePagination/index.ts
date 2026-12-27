@@ -4,7 +4,7 @@ export const getNextPageParam = (lastPage: GetListResponse) => {
   const { pagination, cursor } = lastPage;
 
   // cursor pagination
-  if (cursor?.next) {
+  if (cursor?.next || cursor?.next === 0) {
     return cursor.next;
   }
 
@@ -20,7 +20,7 @@ export const getPreviousPageParam = (lastPage: GetListResponse) => {
   const { pagination, cursor } = lastPage;
 
   // cursor pagination
-  if (cursor?.prev) {
+  if (cursor?.prev || cursor?.prev === 0) {
     return cursor.prev;
   }
 
