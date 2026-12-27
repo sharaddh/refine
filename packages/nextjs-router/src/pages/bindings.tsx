@@ -4,6 +4,7 @@ import {
   ResourceContext,
   matchResourceFromRoute,
   type ParseResponse,
+  QS_PARSE_ARRAY_LIMIT,
   QS_PARSE_DEPTH,
 } from "@refinedev/core";
 import { useRouter } from "next/router";
@@ -48,6 +49,7 @@ export const routerProvider: RouterProvider = {
             ? qs.parse(pathname.split("?")[1], {
                 ignoreQueryPrefix: true,
                 depth: QS_PARSE_DEPTH,
+                arrayLimit: QS_PARSE_ARRAY_LIMIT,
               })
             : {}),
           ...query,
@@ -115,6 +117,7 @@ export const routerProvider: RouterProvider = {
       return qs.parse(searchParams, {
         ignoreQueryPrefix: true,
         depth: QS_PARSE_DEPTH,
+        arrayLimit: QS_PARSE_ARRAY_LIMIT,
       });
     }, [pathname]);
 
@@ -122,6 +125,7 @@ export const routerProvider: RouterProvider = {
       const parsedQuery = qs.parse(query as Record<string, string>, {
         ignoreQueryPrefix: true,
         depth: QS_PARSE_DEPTH,
+        arrayLimit: QS_PARSE_ARRAY_LIMIT,
       });
       const combinedParams = {
         ...inferredParams,

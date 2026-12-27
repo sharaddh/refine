@@ -9,6 +9,7 @@ export {
   getDefaultSortOrder,
   parseTableParams,
   parseTableParamsFromQuery,
+  QS_PARSE_ARRAY_LIMIT,
   QS_PARSE_DEPTH,
   setInitialFilters,
   setInitialSorters,

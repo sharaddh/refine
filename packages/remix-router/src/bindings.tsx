@@ -4,6 +4,7 @@ import {
   ResourceContext,
   matchResourceFromRoute,
   type ParseResponse,
+  QS_PARSE_ARRAY_LIMIT,
   QS_PARSE_DEPTH,
 } from "@refinedev/core";
 import { useParams, useLocation, useNavigate, Link } from "@remix-run/react";
@@ -40,6 +41,7 @@ export const routerProvider: RouterProvider = {
             qs.parse(existingSearch, {
               ignoreQueryPrefix: true,
               depth: QS_PARSE_DEPTH,
+              arrayLimit: QS_PARSE_ARRAY_LIMIT,
             })),
           ...query,
         };
@@ -105,6 +107,7 @@ export const routerProvider: RouterProvider = {
       const parsedSearch = qs.parse(search, {
         ignoreQueryPrefix: true,
         depth: QS_PARSE_DEPTH,
+        arrayLimit: QS_PARSE_ARRAY_LIMIT,
       });
 
       const combinedParams = {

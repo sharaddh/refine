@@ -691,4 +691,62 @@ describe("definitions/table", () => {
     expect(stringified).not.toContain("[operator]");
     expect(stringified).not.toContain("[value]");
   });
+
+  it.each([21, 22, 100])(
+    "preserves an in-filter with %i values when syncing to the URL",
+    (length) => {
+      const values = Array.from({ length }, (_, index) => String(index + 1));
+      const filters: CrudFilter[] = [
+        { field: "id", operator: "in", value: values },
+      ];
+
+      const url = stringifyTableParams({ sorters: [], filters });
+
+      expect(parseTableParams(`?${url}`).parsedFilters).toStrictEqual(
+        filters,
+      );
+    },
+  );
+
+  it("preserves large arrays of filters and sorters", () => {
+    const filters: CrudFilter[] = Array.from({ length: 22 }, (_, index) => ({
+      field: `field${index}`,
+      operator: "eq",
+      value: String(index),
+    }));
+    const sorters: CrudSort[] = Array.from({ length: 22 }, (_, index) => ({
+      field: `field${index}`,
+      order: "asc",
+    }));
+
+    const url = stringifyTableParams({ filters, sorters });
+    const parsed = parseTableParams(`?${url}`);
+
+    expect(parsed.parsedFilters).toStrictEqual(filters);
+    expect(parsed.parsedSorter).toStrictEqual(sorters);
+  });
+
+  it("preserves large indexed arrays inside nested conditional filters", () => {
+    const filters: CrudFilter[] = [
+      {
+        operator: "or",
+        value: [
+          {
+            operator: "and",
+            value: [
+              {
+                field: "id",
+                operator: "in",
+                value: Array.from({ length: 22 }, (_, index) => String(index)),
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const url = stringifyTableParams({ sorters: [], filters });
+
+    expect(parseTableParams(`?${url}`).parsedFilters).toStrictEqual(filters);
+  });
 });

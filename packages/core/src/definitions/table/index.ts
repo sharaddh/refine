@@ -17,10 +17,16 @@ import type {
  */
 export const QS_PARSE_DEPTH = 10;
 
+/**
+ * Preserve indexed filter arrays up to the default qs parameter limit (1000),
+ * while retaining a finite bound on parsed array indices.
+ */
+export const QS_PARSE_ARRAY_LIMIT = 1000;
+
 export const parseTableParams = (url: string) => {
   const { currentPage, pageSize, sorters, sorter, filters } = qs.parse(
     url.substring(1), // remove first ? character
-    { depth: QS_PARSE_DEPTH },
+    { depth: QS_PARSE_DEPTH, arrayLimit: QS_PARSE_ARRAY_LIMIT },
   );
 
   return {

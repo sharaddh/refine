@@ -1,10 +1,15 @@
 import qs from "qs";
-import { type ParsedParams, QS_PARSE_DEPTH } from "@refinedev/core";
+import {
+  type ParsedParams,
+  QS_PARSE_ARRAY_LIMIT,
+  QS_PARSE_DEPTH,
+} from "@refinedev/core";
 
 const parseTableParams = (search: string) => {
   const parsed: ParsedParams = qs.parse(search, {
     ignoreQueryPrefix: true,
     depth: QS_PARSE_DEPTH,
+    arrayLimit: QS_PARSE_ARRAY_LIMIT,
   });
 
   const tableReady = {

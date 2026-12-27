@@ -5,6 +5,7 @@ import {
   type RouterProvider,
   matchResourceFromRoute,
   ResourceContext,
+  QS_PARSE_ARRAY_LIMIT,
   QS_PARSE_DEPTH,
 } from "@refinedev/core";
 import { useCallback, useContext } from "react";
@@ -46,6 +47,7 @@ export const routerProvider: RouterProvider = {
             qs.parse(existingSearch, {
               ignoreQueryPrefix: true,
               depth: QS_PARSE_DEPTH,
+              arrayLimit: QS_PARSE_ARRAY_LIMIT,
             })),
 
           ...query,
@@ -114,6 +116,7 @@ export const routerProvider: RouterProvider = {
       const parsedSearch = qs.parse(search, {
         ignoreQueryPrefix: true,
         depth: QS_PARSE_DEPTH,
+        arrayLimit: QS_PARSE_ARRAY_LIMIT,
       });
 
       const combinedParams = {
